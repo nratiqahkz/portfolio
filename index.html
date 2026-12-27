@@ -249,7 +249,7 @@ nav.open{display:flex;position:fixed;inset:76px 16px auto;flex-direction:column;
 <div class="scrap reveal">
 <div class="pol"><img src="images/my-photo1.png" alt="Nur Atiqah"><span>hello ✦</span></div>
 <div class="pol"><img src="images/DSC00871_JPG.jpeg" alt="Nur Atiqah with camera" style="object-position:35% 40%"><span>camera girl</span></div>
-<div class="pol"><img src="images/my-photo2.jpg" alt="Portrait session"><span>portraits</span></div>
+<div class="pol"><img src="images/my-photo4.jpg" alt="Portrait session"><span>portraits</span></div>
 <div class="pol"><img src="images/my-photo3.jpeg" alt="Studio frame"><span>more dreams</span></div>
 <span class="hand">tame girl, more dreams ☺</span>
 </div>
@@ -584,7 +584,7 @@ const PAGES=[
 ['journey','Journey','M2 9l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5'],
 ['works','Works','M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z'],
 ['qualities','Qualities','M12 3l3 6 6 1-4.5 4.5 1 6.500-5.500-3-5.500 3 1-6.500L3 10l6-1z'],
-['design','Design','M4 20l4-1L20 7l-3-3L5 16z'],
+['design','Design','M4CD 20l4-1L20 7l-3-3L5 16z'],
 ['contact','Contact','M3 5h18v14H3zM3 6l9 7 9-7']];
 $('#nav').innerHTML=PAGES.map(p=>`<a href="#/${p[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p[2]}"/></svg>${p[1]}</a>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
