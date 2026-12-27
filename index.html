@@ -207,6 +207,7 @@ footer{background:var(--night);padding-top:6px}
 @media(max-width:1100px){nav{display:none}#menu-btn{display:block}
 nav.open{display:flex;position:fixed;inset:76px 16px auto;flex-direction:column;background:#1d1741f5;padding:20px;border-radius:24px;gap:4px}nav.open a{font-size:15px}.boxes{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.boxes{grid-template-columns:1fr}}
+.card .im img[src*="magazine"]{object-fit:contain}
 </style>
 </head>
 <body>
@@ -249,7 +250,7 @@ nav.open{display:flex;position:fixed;inset:76px 16px auto;flex-direction:column;
 <div class="scrap reveal">
 <div class="pol"><img src="images/my-photo1.png" alt="Nur Atiqah"><span>hello ✦</span></div>
 <div class="pol"><img src="images/DSC00871_JPG.jpeg" alt="Nur Atiqah with camera" style="object-position:35% 40%"><span>camera girl</span></div>
-<div class="pol"><img src="images/my-photo4.jpg" alt="Portrait session"><span>portraits</span></div>
+<div class="pol"><img src="images/my-photo2.JPG" alt="Portrait session"><span>portraits</span></div>
 <div class="pol"><img src="images/my-photo3.jpeg" alt="Studio frame"><span>more dreams</span></div>
 <span class="hand">tame girl, more dreams ☺</span>
 </div>
@@ -267,7 +268,7 @@ nav.open{display:flex;position:fixed;inset:76px 16px auto;flex-direction:column;
 <div class="head reveal"><div><div class="eyebrow mono">03 / Selected Works</div><h2>My <em>Works ✦</em></h2></div><p style="max-width:300px;font-size:14px;font-weight:300">Real projects. Real skills. Real growth. Click any card to open its story.</p></div>
 <input id="search" type="search" placeholder="🔍 Search projects or tools (e.g. Python)" aria-label="Search projects">
 <div class="filters" id="filters">
-<button class="on" data-f="all">All</button><button data-f="ai">AI & ML</button><button data-f="3d">3D & Video</button><button data-f="vr">VR & Interactive</button><button data-f="web">Web</button><button data-f="mobile">Mobile & UI</button><button data-f="software">Software</button></div>
+<button class="on" data-f="all">All</button><button data-f="ai">AI & ML</button><button data-f="3d">3D & Video</button><button data-f="vr">VR & Interactive</button><button data-f="web">Web</button><button data-f="mobile">Mobile & UI</button><button data-f="software">Software</button><button data-f="design">Digital Imaging</button></div>
 <div class="grid" id="grid"></div><p id="none">No project matches. Try another word or choose “All”.</p>
 </div></section>
 
@@ -334,20 +335,22 @@ nav.open{display:flex;position:fixed;inset:76px 16px auto;flex-direction:column;
 <script>
 const fullCaseStudyData = {
             '11': {
-                title: "Workshop 2 (Short Film Project)",
-                category: "SHORT FILM & VIDEO",
-                year: "2026 // DEGREE PROJECT",
-                tagline: "Collaborative Short Film Production & Directing",
-                role: "Director & Video Editor",
-                stack: "Premiere Pro, After Effects, Cinematic Camera, Scriptwriting",
+                title: "Digital Imaging: Fashion Magazine",
+                category: "DIGITAL IMAGING",
+                year: "DEGREE ASSIGNMENT",
+                tagline: "Fashion magazine photography and design",
+                role: "Photographer & Designer",
+                stack: "Photography, Adobe Photoshop, Adobe Illustrator",
                 context: "Universiti Teknikal Malaysia Melaka (UTeM)",
-                brief: "Produced a narrative short film centered around creative storytelling, visual editing, sound design, and professional camera directing.",
-                execution: "Managed storyboarding, character casting, filming angles, lighting setups, and multi-track audio/video editing in Adobe Premiere Pro.",
-                reflection: "Strengthened collaborative leadership and cinematic timing in video production pipelines.",
-                video: "https://www.youtube.com/embed/6n_wDeIMR58",
+                brief: "Created a fashion magazine design using photographs that I took myself.",
+                execution: "Photographed the subject, then edited the images and designed the magazine layout in Adobe Photoshop and Adobe Illustrator.",
+                reflection: "Practised photography, photo editing, composition and visual hierarchy.",
+                video: "",
                 screenshots: [
-                    { src: "images/pw.png", caption: "01 // Short Film Production Still" },
-                    { src: "images/pw2.png", caption: "02 // Behind the Scenes / Editing Timeline" }
+                    { src: "images/fm1.png", caption: "01 // Magazine Cover" },
+                    { src: "images/fm2.jpg", caption: "02 // Fashion Photography" },
+                    { src: "images/fm3.jpg", caption: "03 // Fashion Photography" },
+                    { src: "images/fm4.jpg", caption: "04 // Fashion Photography" }
                 ]
             },
             '1': {
@@ -539,7 +542,7 @@ const fullCaseStudyData = {
 const cards=[
 {id:'1',c:'vr',t:'Unity / VR',y:'2023 // FYP',n:'Handal VR: Hand Gestures',d:'Immersive VR environment built on Unity using Quest hand-tracking gestures.',i:'images/handalvr1.png',k:'Unity · Quest',cls:'big feat0',v:'videos/handalvr.mp4'},
 {id:'2',c:'ai',t:'Python / AI',y:'2026 // Degree',n:'The Color Sorting Helper',d:'Interactive AI learning tool for children built on PyQt5 and Teachable Machine.',i:'images/ai.png',k:'Python · TensorFlow',cls:'feat',v:'videos/ai.mp4'},
-{id:'11',c:'3d',t:'Short Film',y:'2026 // Degree',n:'Workshop 2 (Short Film)',d:'Collaborative short film focusing on storytelling, cinematography and post-production.',i:'images/pw.png',k:'Film production',cls:'dk'},
+{id:'11',c:'design',t:'Digital Imaging',y:'Degree',n:'Fashion Magazine',d:'Digital imaging work: I photographed the subject and designed a fashion magazine in Photoshop and Illustrator.',i:'images/fm1.png',k:'Photoshop · Illustrator',cls:'dk'},
 {id:'3',c:'3d',t:'Blender',y:'2026 // Degree',n:'Computer Animation Project',d:'Custom 3D character modeling, rigging and animation cycle developed in Blender.',i:'images/animation1.png',k:'Blender 3D',cls:'wide'},
 {id:'4',c:'3d',t:'Video Tech',y:'2026 // Degree',n:'Personality Walk Video',d:'Assignment showcasing 9 distinct cinematic camera movement techniques.',i:'images/pw.png',k:'Video tech',cls:'wide dk'},
 {id:'5',c:'vr',t:'Unity / Art',y:'2022 // Diploma',n:'Guess The Nature',d:'Educational mobile game with custom vector artwork created in Adobe Illustrator.',i:'images/guessthenature.jpg',k:'Unity · Illustrator',cls:''},
