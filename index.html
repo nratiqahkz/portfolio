@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nur Atiqah Kamaruzzaman — Interactive Media & Creative Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--iris:#C5B8FF;--blush:#F4C7E6;--glacier:#A9DDF4;--pearl:#F7F1E8;--ink:#25243B;--night:#14122A;--line:rgba(255,255,255,.14);--serif:'Playfair Display',Georgia,serif;--sans:'Poppins',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--hand:'Caveat',cursive}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--pearl);color:var(--ink);overflow-x:hidden;line-height:1.6}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--iris);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.hand{font-family:var(--hand);font-size:1.5rem;color:var(--iris);line-height:1.1}
+.serif{font-family:var(--serif)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:40;padding:18px 0;color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;font-size:13px}
+.logo b{font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:-.08em;border:1px solid #fff6;border-radius:12px;padding:2px 9px;background:#ffffff14;backdrop-filter:blur(10px)}
+nav{display:flex;gap:30px;font-size:13px;padding:10px 28px;border-radius:99px;background:#ffffff12;backdrop-filter:blur(14px);border:1px solid var(--line)}
+nav a{opacity:.75;transition:.2s;position:relative}nav a:hover,nav a.on{opacity:1}
+nav a.on::after{content:'';position:absolute;left:30%;right:30%;bottom:-6px;height:1px;background:#fff}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 26px;border-radius:99px;font-size:13px;border:1px solid #ffffff55;background:#ffffff1c;backdrop-filter:blur(12px);transition:.25s}
+.pill:hover{background:#fff;color:var(--ink);transform:translateY(-2px)}
+.pill.solid{background:var(--pearl);color:var(--ink);border-color:var(--pearl)}.pill.solid:hover{background:var(--iris)}
+#menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid #fff5;background:#ffffff18}
+/* hero */
+#hero{position:relative;min-height:100vh;color:#fff;overflow:hidden;display:flex;align-items:center;padding:120px 0 80px;
+background:radial-gradient(ellipse at 75% 30%,#d8a9d6aa,transparent 55%),radial-gradient(ellipse at 20% 90%,#6c7bd8aa,transparent 55%),linear-gradient(160deg,#3a2f78,#6b5bb5 45%,#c79bd1 85%,#f2b8c6)}
+#hero::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;position:relative;z-index:2;width:100%}
+.hi{font-family:var(--serif);font-style:italic;font-size:2rem;opacity:.9}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,6.4vw,5.6rem);line-height:1;letter-spacing:-.025em;margin:6px 0 22px}
+h1 em{display:block;font-style:normal;background:linear-gradient(90deg,#fff,var(--glacier),var(--blush));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:1.05rem;margin-bottom:8px}.lead{font-weight:300;opacity:.85;max-width:420px;margin-bottom:30px}
+.portal{position:relative;aspect-ratio:1;max-width:560px;margin-left:auto;width:100%}
+.portal .ring{position:absolute;inset:9%;border-radius:50%;border:1px solid #ffffff66;box-shadow:0 0 90px #c5b8ff88,inset 0 0 60px #ffffff22}
+.portal .photo{position:absolute;inset:13%;border-radius:50%;overflow:hidden;box-shadow:0 30px 80px #1b1048aa;will-change:transform}
+.portal .photo img{width:100%;height:100%;object-fit:cover;object-position:34% 38%;transform:scale(1.35);transform-origin:34% 38%}
+#ribbon{position:absolute;inset:-6%;width:112%;height:112%;pointer-events:none}
+.tag{position:absolute;left:-2%;top:26%;padding:10px 16px;background:#ffffff2e;border:1px solid #ffffff55;backdrop-filter:blur(14px);border-radius:14px;font-size:12px;transform:rotate(-8deg);line-height:1.35;z-index:3}
+.note{position:absolute;right:0;top:2%;transform:rotate(-8deg);color:#fff;text-align:left;z-index:3}
+.stack{position:absolute;right:-2%;bottom:8%;width:150px;padding:18px;border-radius:18px;background:#ffffff1c;border:1px solid var(--line);backdrop-filter:blur(14px);font-size:12px;display:grid;gap:7px;z-index:3}
+.stack span{opacity:.8}.stack span::before{content:'+ ';opacity:.5}
+.scroll{position:absolute;left:24px;bottom:40px;display:flex;align-items:center;gap:12px;z-index:3;font-size:10px}
+.scroll i{width:1px;height:46px;background:#fff6;position:relative;overflow:hidden}
+.scroll i::after{content:'';position:absolute;left:-1px;top:0;width:3px;height:12px;border-radius:2px;background:#fff;animation:sc 2s infinite}
+@keyframes sc{0%{top:-12px}100%{top:46px}}
+/* sections */
+section{position:relative}.dark{background:var(--night);color:var(--pearl)}
+.sec{padding:110px 0}
+.eyebrow{display:flex;gap:12px;align-items:center;opacity:.7;margin-bottom:18px}.eyebrow::before{content:'';width:34px;height:1px;background:currentColor}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.02;letter-spacing:-.02em}
+h2 em{color:var(--iris)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+/* about */
+#about{background:radial-gradient(circle at 80% 20%,#3b2b7a55,transparent 50%),var(--night)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.about-grid p{font-weight:300;opacity:.82;margin:22px 0;max-width:460px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-size:12px;background:#ffffff0a;transition:.2s;cursor:default}.chips span:hover{background:var(--iris);color:var(--ink)}
+.scrap{position:relative;height:540px}
+.pol{position:absolute;background:#f7f1e8;padding:10px 10px 38px;box-shadow:0 20px 50px #0008;transition:transform .4s,z-index 0s;cursor:pointer;width:46%}
+.pol img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pol span{position:absolute;bottom:8px;left:12px;font-family:var(--hand);font-size:1.15rem;color:var(--ink)}
+.pol:hover{transform:rotate(0) scale(1.07)!important;z-index:9}
+.pol:nth-child(1){left:0;top:30px;transform:rotate(-6deg)}.pol:nth-child(2){left:44%;top:0;transform:rotate(5deg);width:50%}.pol:nth-child(3){left:12%;top:48%;transform:rotate(3deg)}.pol:nth-child(4){left:56%;top:50%;transform:rotate(-4deg);width:40%}
+.scrap .hand{position:absolute;right:0;bottom:-30px;transform:rotate(-5deg);z-index:10}
+/* projects */
+#projects{background:var(--pearl)}#projects h2 em{color:#7c6bd6}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:34px;scrollbar-width:none}
+.filters button{padding:9px 18px;border-radius:99px;border:1px solid #25243b33;font-size:12px;white-space:nowrap;transition:.2s}
+.filters button:hover{border-color:var(--iris)}.filters button.on{background:var(--ink);color:var(--pearl);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.card{grid-column:span 4;border-radius:26px;overflow:hidden;position:relative;background:#fff;box-shadow:0 12px 40px #6b5bb522;cursor:pointer;transition:.4s;display:flex;flex-direction:column;text-align:left}
+.card:hover{transform:translateY(-8px);box-shadow:0 26px 60px #6b5bb544}
+.card .im{height:210px;overflow:hidden;position:relative;background:#e8e2f5}.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.card:hover .im img{transform:scale(1.07)}
+.card .im::after{content:'VIEW CASE STUDY ↗';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#25243bb0;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.15em;opacity:0;transition:.3s}.card:hover .im::after{opacity:1}
+.card .bd{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;line-height:1.15}.card p{font-size:13px;font-weight:300;color:#25243bcc;flex:1}
+.meta{display:flex;justify-content:space-between;color:#7c6bd6}
+.card.big{grid-column:span 8;flex-direction:row;background:var(--ink);color:var(--pearl)}.card.big p{color:#f7f1e8cc}.card.big .im{height:auto;width:55%;min-height:340px}.card.big .bd{justify-content:center;padding:34px}.card.big h3{font-size:2rem}.card.big .meta{color:var(--glacier)}
+.card.wide{grid-column:span 6}
+.card.dk{background:var(--night);color:var(--pearl)}.card.dk p{color:#f7f1e8cc}.card.dk .meta{color:var(--blush)}
+.tools{font-family:var(--mono);font-size:10px;opacity:.6;letter-spacing:.08em;text-transform:uppercase}
+/* journey */
+#timeline{background:linear-gradient(180deg,var(--night),#1d1741);overflow:hidden}
+#timeline .blob{position:absolute;right:-120px;top:10%;width:460px;height:460px;border-radius:50%;background:conic-gradient(from 90deg,var(--iris),var(--blush),var(--glacier),var(--iris));filter:blur(70px);opacity:.35;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tl{position:relative;margin-top:60px;max-width:860px;border-left:1px solid var(--line);padding-left:0}
+.ev{position:relative;padding:0 0 38px 44px;cursor:pointer}
+.ev::before{content:'';position:absolute;left:-7px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--night);border:1px solid #fff;transition:.3s}
+.ev:hover::before,.ev.open::before{background:var(--iris);border-color:var(--iris);box-shadow:0 0 0 6px #c5b8ff33}
+.ev .row{display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:baseline}
+.ev h4{font-family:var(--serif);font-weight:500;font-size:1.35rem}.ev small{display:block;font-family:var(--mono);font-size:11px;color:var(--glacier);margin-top:3px}
+.ev .plus{font-family:var(--mono);transition:.3s;opacity:.6}.ev.open .plus{transform:rotate(45deg)}
+.ev .more{max-height:0;overflow:hidden;transition:max-height .5s;font-weight:300;font-size:14px;opacity:.8;margin-left:168px}.ev.open .more{max-height:200px;padding-top:12px}
+/* lab */
+#lab{background:var(--pearl)}.lab-grid{display:grid;grid-template-columns:.8fr 1.4fr;gap:50px;align-items:center}
+.ctrl{margin-top:26px;padding:24px;border-radius:22px;background:var(--ink);color:var(--pearl);display:grid;gap:16px}
+.ctrl label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;margin-bottom:4px}.ctrl input{width:100%;accent-color:var(--iris)}
+.ctrl button{padding:10px;border:1px solid var(--line);border-radius:12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em}.ctrl button:hover{background:var(--iris);color:var(--ink)}
+.canvas-box{height:440px;border-radius:30px;overflow:hidden;background:linear-gradient(135deg,var(--night),#3a2f78);position:relative}
+.canvas-box canvas{width:100%;height:100%;display:block}.canvas-box span{position:absolute;top:16px;left:18px;color:#fff9}
+/* contact */
+#contact{min-height:90vh;display:flex;align-items:center;text-align:center;color:#fff;overflow:hidden;background:linear-gradient(180deg,#1d1741,#4c3d95 55%,#c58fc8 100%)}
+#contact h2{font-size:clamp(2.6rem,6.5vw,6rem);margin:18px 0 22px}#contact h2 em{color:var(--blush)}
+#contact p{max-width:480px;margin:0 auto 38px;font-weight:300;opacity:.85}
+.links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#c5b8ff88 40%,#a9ddf455);animation:drift 12s ease-in-out infinite;opacity:.7}
+@keyframes drift{50%{transform:translate(30px,-40px)}}
+footer{background:#c58fc8;color:#fff;text-align:center;padding:0 0 26px;font-size:10px;opacity:.9}
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:#0d0b20cc;backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:.3s}
+.modal.show{opacity:1;pointer-events:auto}
+.mbox{width:100%;max-width:1000px;max-height:90vh;overflow:auto;background:var(--night);color:var(--pearl);border-radius:28px;border:1px solid var(--line);padding:40px;transform:translateY(24px) scale(.98);transition:.4s}
+.modal.show .mbox{transform:none}
+.mx{position:sticky;top:0;float:right;width:42px;height:42px;border-radius:50%;background:#ffffff1c;border:1px solid var(--line);z-index:2}.mx:hover{background:var(--iris);color:var(--ink)}
+.mbox h2{font-size:clamp(2rem,4vw,3.2rem);margin:10px 0}.mgrid{display:grid;grid-template-columns:1fr 2fr;gap:36px;margin:30px 0;padding:30px 0;border-block:1px solid var(--line)}
+.mside{display:grid;gap:18px;font-size:13px;align-content:start;padding:22px;border-radius:18px;background:#ffffff0a}.mside b{display:block;color:var(--iris);font-family:var(--mono);font-size:10px;letter-spacing:.14em;font-weight:400;margin-bottom:3px}
+.mmain h4{font-family:var(--serif);font-size:1.25rem;font-weight:500;margin-bottom:4px}.mmain p{font-weight:300;opacity:.85;font-size:14px;margin-bottom:18px}
+.vid{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;margin:10px 0 26px}.vid iframe{width:100%;height:100%;border:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:10px}
+.shots figure{border-radius:14px;overflow:hidden;background:#ffffff0d;cursor:pointer}.shots img{width:100%;height:150px;object-fit:cover;transition:.4s}.shots figure:hover img{transform:scale(1.06)}.shots figcaption{padding:10px 12px;font-family:var(--mono);font-size:10px}
+#lb{z-index:70;flex-direction:column;gap:14px}#lb img{max-height:80vh;max-width:94vw;border-radius:16px;object-fit:contain}#lb p{color:#fff}
+.cursor{position:fixed;top:0;left:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:1px solid #8e85e0;border-radius:50%;pointer-events:none;z-index:99;transition:width .2s,height .2s,margin .2s,background .2s;mix-blend-mode:difference}
+.cursor.h{width:56px;height:56px;margin:-28px 0 0 -28px;background:#c5b8ff55}
+@media(hover:none){.cursor{display:none}}
+@media(max-width:960px){
+nav{display:none}#menu-btn{display:block}
+nav.open{display:flex;position:fixed;inset:76px 16px auto;flex-direction:column;background:#1d1741ee;padding:26px;border-radius:24px;gap:18px;font-size:16px}
+.hero-grid,.about-grid,.lab-grid,.mgrid{grid-template-columns:1fr}.portal{margin:0 auto;max-width:420px}.hi,.lead{}.stack{display:none}
+.card,.card.wide,.card.big{grid-column:span 12}.card.big{flex-direction:column}.card.big .im{width:100%;min-height:230px}
+.scrap{height:480px}.ev .row{grid-template-columns:1fr}.ev .more{margin-left:0}.mbox{padding:24px}.sec{padding:80px 0}.scroll{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* ---- projects redesign ---- */
+.grid{gap:24px}
+.card{grid-column:span 4;background:#fff;border:1px solid #25243b14;border-radius:22px}
+.card .im{height:auto;aspect-ratio:16/10}.card .im img{object-position:top center}
+.card .bd{padding:20px 22px 22px;gap:10px}.card h3{font-size:1.3rem}
+.card .tools{align-self:flex-start;opacity:.8;border:1px solid #7c6bd655;color:#5a49b8;border-radius:99px;padding:4px 12px}
+.badge{position:absolute;top:14px;left:14px;z-index:2;font-style:normal;background:var(--pearl);color:var(--ink);padding:6px 12px;border-radius:99px;font-size:10px}
+.card.big{grid-column:span 8;flex-direction:row}.card.big .im{width:58%;aspect-ratio:auto;min-height:380px}
+.card.feat{grid-column:span 4;background:var(--ink);color:var(--pearl)}.card.feat .im{flex:1;aspect-ratio:auto;min-height:200px}
+.card.feat p{color:#f7f1e8cc}.card.feat .meta{color:var(--blush)}.card.feat .tools{color:var(--glacier);border-color:#a9ddf455}
+.grid.flt .card.big,.grid.flt .card.feat{grid-column:span 4;flex-direction:column;background:#fff;color:var(--ink)}
+.grid.flt .card.big .im,.grid.flt .card.feat .im{width:100%;min-height:0;flex:none;aspect-ratio:16/10}
+.grid.flt .card.big h3{font-size:1.3rem}.grid.flt .card.big .bd{padding:20px 22px 22px;justify-content:flex-start}
+.grid.flt .card.big p,.grid.flt .card.feat p{color:#25243bcc}.grid.flt .card.big .meta,.grid.flt .card.feat .meta{color:#7c6bd6}
+.grid.flt .card.big .tools,.grid.flt .card.feat .tools{color:#5a49b8;border-color:#7c6bd655}.grid.flt .badge{display:none}
+@media(max-width:1000px){.card,.grid.flt .card.big,.grid.flt .card.feat{grid-column:span 6}.card.big,.card.feat{grid-column:span 12}.card.big{flex-direction:column}.card.big .im{width:100%;min-height:0;aspect-ratio:16/10}.card.feat .im{flex:none;aspect-ratio:16/10}}
+@media(max-width:640px){.card,.grid.flt .card.big,.grid.flt .card.feat{grid-column:span 12}}
+/* ---- journey split ---- */
+.tl-split{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:56px}
+.tl-col>h3{font-family:var(--serif);font-weight:500;font-size:1.7rem;display:flex;align-items:center;gap:14px;margin-bottom:30px}
+.tl-col>h3 .mono{color:var(--iris);border:1px solid #c5b8ff55;border-radius:99px;padding:5px 12px}
+.tl{margin-top:0;max-width:none}
+.ev .row{grid-template-columns:1fr auto;align-items:start;gap:12px}
+.ev .yr{display:block;color:var(--iris);margin-bottom:6px}
+.ev .now{display:inline-block;margin-left:8px;background:var(--glacier);color:var(--night);border-radius:99px;padding:2px 9px;font-size:9px}
+.ev .more{margin-left:0}
+@media(max-width:900px){.tl-split{grid-template-columns:1fr;gap:48px}}
+.card .im video.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.card .im.playing video.pv{opacity:1}
+.vid video{width:100%;height:100%;display:none;background:#000}
+.shots figure{position:relative}.shots video{width:100%;height:150px;object-fit:cover;display:block;pointer-events:none}
+.shots .play{position:absolute;top:10px;right:10px;background:#000a;color:#fff;border-radius:99px;padding:3px 10px;font-size:9px;letter-spacing:.1em}
+#lb video{display:none;max-height:80vh;max-width:94vw;border-radius:16px;background:#000}
+
+/* ---- multi-page ---- */
+@media(min-width:961px){.scrap{height:670px}}
+#about .facts{position:relative;z-index:11}
+[data-page]{display:none!important}[data-page].active{display:block!important;animation:pg .5s ease both}
+#hero.active,#contact.active{display:flex!important}
+@keyframes pg{from{opacity:0}to{opacity:1}}
+header{transition:background .3s}header.solid{background:#14122af2;backdrop-filter:blur(14px)}
+nav{gap:2px;padding:6px}nav a{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:99px;font-size:12px;white-space:nowrap}
+nav a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{background:var(--pearl);color:var(--ink)}nav a.on::after{display:none}
+.sec{padding:130px 0 70px;min-height:calc(100vh - 110px)}
+#exp{background:linear-gradient(180deg,var(--night),#1d1741)}
+.tl{margin-top:46px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:50px}
+.facts div{padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:#ffffff0a;font-size:14px;overflow-wrap:anywhere}
+.facts b{display:block;font:400 10px var(--mono);letter-spacing:.14em;color:var(--iris);margin-bottom:6px}
+#qualities,#design{background:var(--pearl)}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.box{background:#fff;border:1px solid #25243b14;border-radius:22px;padding:26px;box-shadow:0 12px 40px #6b5bb51c}
+.box i{font-style:normal;font-size:1.6rem;color:#7c6bd6}.box h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;margin:8px 0}.box p{font-size:13px;font-weight:300}
+#qualities .chips span{border-color:#25243b33;background:#fff}#qualities .chips span:hover{background:var(--iris)}
+#search{width:100%;max-width:360px;padding:11px 18px;border-radius:99px;border:1px solid #25243b33;font:13px var(--sans);background:#fff;margin-bottom:14px}
+#none{display:none;margin-top:20px}
+.form{display:grid;gap:12px;max-width:520px;margin:34px auto 0;text-align:left}
+.form label{font-size:12px;display:grid;gap:5px}
+.form input,.form textarea{font:14px var(--sans);padding:12px 16px;border-radius:14px;border:1px solid #fff5;background:#ffffff1c;color:#fff}
+.form button{justify-content:center}
+#contact{padding:120px 0 60px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px;background:var(--night);color:var(--pearl)}
+.pager a{min-width:130px;font-size:13px}.pager a:last-child{text-align:right}
+footer{background:var(--night);padding-top:6px}
+@media(max-width:1340px){.logo span{display:none}}
+@media(max-width:1100px){nav{display:none}#menu-btn{display:block}
+nav.open{display:flex;position:fixed;inset:76px 16px auto;flex-direction:column;background:#1d1741f5;padding:20px;border-radius:24px;gap:4px}nav.open a{font-size:15px}.boxes{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.boxes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<header><div class="wrap">
+<a href="#/home" class="logo"><b>NA</b><span>Nur Atiqah Kamaruzzaman</span></a>
+<nav id="nav" aria-label="Main"></nav>
+<button id="menu-btn" aria-label="Menu">☰</button>
+</div></header>
+
+<main>
+<section id="hero" data-page="home"><div class="wrap hero-grid">
+<div>
+<p class="mono" style="opacity:.75;margin-bottom:14px">00 / Introduction</p>
+<p class="hi">Hi, I'm</p>
+<h1>Nur Atiqah <em>Kamaruzzaman ✦</em></h1>
+<p class="sub">Computer Science (Interactive Media) Student</p>
+<p class="lead">I build digital experiences where technology meets creativity — from code to interactive visuals.</p>
+<a href="#/works" class="pill solid">Explore my work →</a> <a href="#/about" class="pill">About me</a>
+</div>
+<div class="portal" id="portal">
+<div class="ring"></div>
+<div class="photo" id="photo"><img src="images/myphoto1.jpg" alt="Portrait of Nur Atiqah Kamaruzzaman"></div>
+<canvas id="ribbon"></canvas>
+<div class="tag" data-par="14">Creative<br>Developer<br>Designer</div>
+<div class="note hand" data-par="22" style="color:#fff">turn ideas into<br>interactive<br>experiences.</div>
+<div class="stack" data-par="10"><span>C++</span><span>Python</span><span>UI/UX</span><span>Blender</span><span>Unity</span></div>
+</div>
+</div>
+</section>
+
+<section id="about" data-page="about" class="dark sec"><div class="wrap"><div class="about-grid">
+<div class="reveal">
+<div class="eyebrow mono">01 / Identity</div>
+<h2>About <em>Me ✦</em></h2>
+<p>I'm Atiqah, a Computer Science (Interactive Media) student based in Selangor who loves turning ideas into interactive experiences, web applications and creative visuals. A 3.99 GPA diploma in IT from Politeknik Sultan Idris Shah laid the foundation; now at UTeM I mix front-end code, Blender animation, cinematic camera work, VR and software QA.</p>
+
+<a href="#/qualities" class="pill">See my qualities →</a>
+</div>
+<div class="scrap reveal">
+<div class="pol"><img src="images/my-photo1.png" alt="Nur Atiqah"><span>hello ✦</span></div>
+<div class="pol"><img src="images/DSC00871_JPG.jpeg" alt="Nur Atiqah with camera" style="object-position:35% 40%"><span>camera girl</span></div>
+<div class="pol"><img src="images/my-photo2.jpg" alt="Portrait session"><span>portraits</span></div>
+<div class="pol"><img src="images/my-photo3.jpeg" alt="Studio frame"><span>more dreams</span></div>
+<span class="hand">tame girl, more dreams ☺</span>
+</div>
+</div>
+<div class="facts">
+<div><b>FULL NAME</b>Nur Atiqah Kamaruzzaman</div>
+<div><b>PROGRAMME</b>B.Sc. Computer Science (Interactive Media), UTeM</div>
+<div><b>LOCATION</b>Selangor, Malaysia</div>
+<div><b>EMAIL</b><a href="mailto:atiqahkamaruzzaman@gmail.com">atiqahkamaruzzaman@gmail.com</a></div>
+<div><b>LINKEDIN</b><a href="https://www.linkedin.com/in/nur-atiqah-kamaruzzaman-656782250/" target="_blank" rel="noopener">nur-atiqah-kamaruzzaman ↗</a></div>
+</div>
+</div></section>
+
+<section id="projects" data-page="works" class="sec"><div class="wrap">
+<div class="head reveal"><div><div class="eyebrow mono">03 / Selected Works</div><h2>My <em>Works ✦</em></h2></div><p style="max-width:300px;font-size:14px;font-weight:300">Real projects. Real skills. Real growth. Click any card to open its story.</p></div>
+<input id="search" type="search" placeholder="🔍 Search projects or tools (e.g. Python)" aria-label="Search projects">
+<div class="filters" id="filters">
+<button class="on" data-f="all">All</button><button data-f="ai">AI & ML</button><button data-f="3d">3D & Video</button><button data-f="vr">VR & Interactive</button><button data-f="web">Web</button><button data-f="mobile">Mobile & UI</button><button data-f="software">Software</button></div>
+<div class="grid" id="grid"></div><p id="none">No project matches. Try another word or choose “All”.</p>
+</div></section>
+
+<section id="timeline" data-page="journey" class="dark sec"><div class="blob"></div><div class="wrap">
+<div class="eyebrow mono">02 / Journey</div><h2>Academic &amp; <em>Experience ✦</em></h2>
+<div class="tl-split">
+<div class="tl-col"><h3>Education <span class="mono">Learning</span></h3><div class="tl" id="tl-edu"></div></div>
+<div class="tl-col"><h3>Experience <span class="mono">Working</span></h3><div class="tl" id="tl-exp"></div></div>
+</div>
+</div></section>
+
+<section id="qualities" data-page="qualities" class="sec"><div class="wrap">
+<div class="eyebrow mono">04 / Character</div><h2>Personal <em style="color:#7c6bd6">Qualities ✦</em></h2>
+<div class="boxes">
+<div class="box"><i aria-hidden="true">◎</i><h3>Detail-oriented</h3><p>Software testing work: QA, UAT, regression testing and UI consistency checks at Bugz Studio.</p></div>
+<div class="box"><i aria-hidden="true">✦</i><h3>Creative</h3><p>Blender character animation, vector artwork and cinematic camera work.</p></div>
+<div class="box"><i aria-hidden="true">?</i><h3>Curious</h3><p>Exploring VR hand tracking and AI image classification through projects.</p></div>
+<div class="box"><i aria-hidden="true">↗</i><h3>Always learning</h3><p>Continuing from a Diploma in IT to a degree in Interactive Media at UTeM.</p></div>
+<div class="box"><i aria-hidden="true">∞</i><h3>Collaborative</h3><p>Directed and edited a collaborative short film production.</p></div>
+<div class="box"><i aria-hidden="true">★</i><h3>Committed</h3><p>Completed the Diploma in IT with a 3.99 GPA.</p></div>
+</div>
+<h3 class="serif" style="margin:44px 0 16px;font-size:1.7rem;font-weight:500">Skills &amp; tools</h3>
+<div class="chips"><span>Unity & VR</span><span>Blender 3D</span><span>Cinematic Camera</span><span>Python · PyQt5 · AI</span><span>Software Testing & QA</span><span>Illustrator</span></div>
+</div></section>
+
+<section id="design" data-page="design" class="sec"><div class="wrap">
+<div class="eyebrow mono">05 / HCI</div><h2>Design <em style="color:#7c6bd6">Notes ✦</em></h2>
+<p style="margin-top:16px;max-width:640px;font-weight:300">How Human-Computer Interaction ideas shape this portfolio.</p>
+<div class="boxes">
+<div class="box"><h3>Information organisation</h3><p>Content is grouped into seven pages by topic. Works can be filtered by category or searched by keyword.</p></div>
+<div class="box"><h3>Visibility of status</h3><p>The current page is highlighted in the menu and numbered at the bottom. Buttons respond on hover, and copying the email shows a confirmation.</p></div>
+<div class="box"><h3>Consistency</h3><p>One palette (iris, blush, glacier, pearl, ink), one heading style and the same card shapes across pages.</p></div>
+<div class="box"><h3>Visual hierarchy</h3><p>Large serif headings, small mono labels and light body text show what to read first.</p></div>
+<div class="box"><h3>User control</h3><p>Previous and next buttons, arrow keys, a close button and the Esc key let visitors move freely and back out.</p></div>
+<div class="box"><h3>Interaction styles</h3><p>Menu selection, filtering by category, form fill-in, search and keyboard shortcuts.</p></div>
+<div class="box"><h3>Typography</h3><p>Playfair Display for headings, Poppins for reading, JetBrains Mono for labels and Caveat for handwritten notes.</p></div>
+<div class="box"><h3>Multimedia</h3><p>Photos, project videos, and a 3D ribbon.</p></div>
+<div class="box"><h3>Accessibility</h3><p>Visible keyboard focus, image descriptions, responsive layout and support for reduced motion.</p></div>
+</div></div></section>
+
+<section id="contact" data-page="contact"><div class="orb" style="width:180px;height:180px;left:8%;top:18%"></div><div class="orb" style="width:90px;height:90px;right:12%;top:24%;animation-delay:-4s"></div><div class="orb" style="width:130px;height:130px;right:22%;bottom:14%;animation-delay:-8s"></div>
+<div class="wrap" style="position:relative;z-index:2"><div class="mono" style="opacity:.8">06 / Connect</div>
+<h2>Let's create something <em>amazing together.</em></h2>
+<p>Open for creative media projects, interactive web design, VR experiences, AI applications and front-end roles.</p>
+<div class="links"><a class="pill solid" href="https://www.linkedin.com/in/nur-atiqah-kamaruzzaman-656782250/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button class="pill" id="copy"><span id="copy-t">Copy email address</span></button></div>
+<p style="margin:22px auto 0">Email: <a href="mailto:atiqahkamaruzzaman@gmail.com">atiqahkamaruzzaman@gmail.com</a></p>
+<form class="form" id="form"><label>Your name<input id="f-n" required></label><label>Subject<input id="f-s" required></label><label>Message<textarea id="f-m" rows="4" required></textarea></label><button class="pill solid" type="submit">Open in my email app →</button></form>
+<p class="mono" style="margin-top:36px;font-size:10px;opacity:.7">Selangor, Malaysia · UTC+8</p></div></section>
+</main>
+<div class="pager"><a id="prev"></a><span class="mono" id="count"></span><a id="next"></a></div>
+<footer class="mono">© 2026 Nur Atiqah Kamaruzzaman · Code + Creativity = Better Experiences</footer>
+
+<div class="modal" id="modal"><div class="mbox">
+<button class="mx" id="mx" aria-label="Close">✕</button>
+<div class="mono" style="color:var(--iris)"><span id="m-cat"></span> // <span id="m-year"></span></div>
+<h2 id="m-title"></h2><p id="m-tag" class="mono" style="opacity:.7"></p>
+<div class="mgrid"><div class="mside"><div><b>MY ROLE</b><span id="m-role"></span></div><div><b>TECH STACK</b><span id="m-stack"></span></div><div><b>CONTEXT</b><span id="m-ctx"></span></div></div>
+<div class="mmain"><h4>Project Brief & Concept</h4><p id="m-brief"></p><h4>Key Deliverables & Execution</h4><p id="m-exec"></p><h4>Reflection & Impact</h4><p id="m-ref"></p></div></div>
+<div id="m-vid"><span class="mono" style="opacity:.6">// Project demo walkthrough</span><div class="vid"><video id="m-mp4" controls playsinline preload="none"></video><iframe id="m-if" src="" title="Project Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+<span class="mono" style="opacity:.6">// Screenshots (click to enlarge)</span><div class="shots" id="shots"></div>
+</div></div>
+<div class="modal" id="lb"><button class="mx" id="lbx" style="position:absolute;top:20px;right:20px">✕</button><img id="lb-i" src="" alt=""><video id="lb-v" controls playsinline loop></video><p class="mono" id="lb-c"></p></div>
+
+<script>
+const fullCaseStudyData = {
+            '11': {
+                title: "Workshop 2 (Short Film Project)",
+                category: "SHORT FILM & VIDEO",
+                year: "2026 // DEGREE PROJECT",
+                tagline: "Collaborative Short Film Production & Directing",
+                role: "Director & Video Editor",
+                stack: "Premiere Pro, After Effects, Cinematic Camera, Scriptwriting",
+                context: "Universiti Teknikal Malaysia Melaka (UTeM)",
+                brief: "Produced a narrative short film centered around creative storytelling, visual editing, sound design, and professional camera directing.",
+                execution: "Managed storyboarding, character casting, filming angles, lighting setups, and multi-track audio/video editing in Adobe Premiere Pro.",
+                reflection: "Strengthened collaborative leadership and cinematic timing in video production pipelines.",
+                video: "https://www.youtube.com/embed/6n_wDeIMR58",
+                screenshots: [
+                    { src: "images/pw.png", caption: "01 // Short Film Production Still" },
+                    { src: "images/pw2.png", caption: "02 // Behind the Scenes / Editing Timeline" }
+                ]
+            },
+            '1': {
+                title: "Handal VR: Hand Gestures",
+                category: "VIRTUAL REALITY",
+                year: "2023 // FYP",
+                tagline: "Interaction with Hand Gestures in Unity VR",
+                role: "VR & Unity Developer",
+                stack: "Unity 3D, C#, Meta Quest SDK, Hand Tracking",
+                context: "Universiti Teknikal Malaysia Melaka (UTeM)",
+                brief: "Developed an immersive VR playground utilizing natural hand gestures to control various interactive stations including carrom, bowling, racing, and solar system physics.",
+                execution: "Integrated Meta Quest hand-tracking SDK with physics colliders, custom gesture listeners, and audio response triggers.",
+                reflection: "Achieved seamless gesture recognition for immersive user interaction without needing physical hardware controllers.",
+                video: "https://www.youtube.com/embed/I_08JeYa7_c",
+                screenshots: [
+                    { src: "images/handalvr1.png", caption: "01 // Title Screen & Lobby" },
+                    { src: "images/handalvr2.png", caption: "02 // Bowling & Color Sorting" },
+                    { src: "images/handalvr3.png", caption: "03 // Solar System & Carrom" },
+                    { src: "images/handalvr4.png", caption: "04 // Race Track & Controls" },
+                    { src: "images/handalvr5.png", caption: "05 // Interactive Drums" },
+                    { src: "images/handalvr6.png", caption: "06 // Touch Keypads UI" },
+                    { src: "images/handalvr7.png", caption: "07 // Mini Game 2: Pistol Mechanics" }
+                ]
+            },
+            '2': {
+                title: "The Color Sorting Helper (AI Project)",
+                category: "AI & MACHINE LEARNING",
+                year: "2026 // DEGREE PROJECT",
+                tagline: "AI-based Interactive Learning Tool for Children using Image Classification",
+                role: "AI & Python Developer",
+                stack: "Python, PyQt5, TensorFlow Keras, Teachable Machine, OpenCV, pyttsx3",
+                context: "Universiti Teknikal Malaysia Melaka (UTeM)",
+                brief: "Designed an interactive learning tool that assists children in identifying and sorting colors using computer vision and machine learning.",
+                execution: "Trained 3 classes (red, blue, green) with 400 image samples each via Teachable Machine, exported to TensorFlow Keras, and engineered a PyQt5 desktop GUI with camera feed, confidence star ratings, emoji feedback, and pyttsx3 speech synthesis.",
+                reflection: "Successfully integrated deep learning image classifiers into a child-friendly desktop interface with multi-threaded speech output.",
+                video: "",
+                screenshots: [
+                    { src: "images/ai.png", caption: "01 // Main AI Classification Dashboard" },
+                    { src: "videos/ai.mp4", caption: "02 // Live Camera Feed & Confidence Rating" },
+                    { src: "images/ai2.png", caption: "03 // Color Sorting Feedback & Emoji Response" },
+                    { src: "images/ai3.png", caption: "04 // Training Results & Performance Metrics" },
+                ]
+            },
+            '3': {
+                title: "Computer Animation Project",
+                category: "3D & ANIMATION",
+                year: "2026 // DEGREE ASSIGNMENT",
+                tagline: "Custom Character Modeling, Rigging, and Animation Cycle in Blender",
+                role: "3D Character Artist & Animator",
+                stack: "Blender, Mesh Modeling, Weight Painting, Rigging",
+                context: "Universiti Teknikal Malaysia Melaka (UTeM)",
+                brief: "Creating an original 3D character model from scratch with appropriate topology, skeletal rigging, and full animation performance.",
+                execution: "Sculpted a stylized character with custom proportions, applied material shaders, weighted skeletal armature, and animated movement in Blender.",
+                reflection: "Gained mastery over clean edge flow topology, bone weight assignment, and keyframe animation curves in Blender.",
+                video: "https://www.youtube.com/embed/l9-7Vy-u8Gw",
+                screenshots: [
+                    { src: "images/animation1.png", caption: "01 // Character Rigging & Mesh Topology" },
+                    { src: "videos/animation.mp4", caption: "02 // Animation Project Preview" },
+                    { src: "videos/animation2.mp4", caption: "03 // Keyframe Walk Cycle Render" }
+                ]
+            },
+            '4': {
+                title: "Personality Walk Video",
+                category: "3D & VIDEO TECH",
+                year: "2026 // DEGREE ASSIGNMENT 2",
+                tagline: "Applying 9 Distinct Cinematic Camera Techniques During a Walking Sequence",
+                role: "Videographer & Camera Director",
+                stack: "Camera Control, Framing, Panning, Tracking, Gimbal Movements",
+                context: "Universiti Teknikal Malaysia Melaka (UTeM)",
+                brief: "Assignment focused on mastering camera movement techniques while recording a character walking sequence.",
+                execution: "Executed 9 specific camera techniques: 1. The Follow, 2. The Reverse Follow, 3. The Step-in Reveal, 4. The Mini Jib Reveal, 5. The Side Track, 6. The Chest Transition, 7. The Wipe Transition, 8. The Orbit, and 9. The Fake Drone.",
+                reflection: "Deepened professional command over cinematic framing, smooth physical camera transitions, and storytelling through spatial motion.",
+                video: "https://www.youtube.com/embed/6n_wDeIMR58",
+                screenshots: [
+                    { src: "videos/dav.mp4", caption: "01 // Cinematic Tracking & Framing" },
+                    { src: "videos/dav2.mp4", caption: "02 // The Mini Jib Reveal Shot" },
+                    { src: "videos/dav3.mp4", caption: "03 // The Wipe Transition" }
+                ]
+            },
+            '5': {
+                title: "Guess The Nature",
+                category: "UNITY / VECTOR ART",
+                year: "2022 // DIPLOMA",
+                tagline: "Educational Mobile Game with Custom Vector Artwork",
+                role: "UI Designer & Developer",
+                stack: "Unity 2D, C#, Adobe Illustrator",
+                context: "Politeknik Sultan Idris Shah",
+                brief: "Designed an interactive mobile quiz and matching game for primary students focused on nature conservation.",
+                execution: "Created custom vector graphics in Illustrator and implemented interactive match-up logic in Unity.",
+                reflection: "Enhanced cross-platform asset optimization and user-friendly interface design for children.",
+                video: "",
+                screenshots: [
+                    { src: "images/guessthenature.jpg", caption: "01 // Home Screen" },
+                    { src: "images/guessthenature2.jpg", caption: "02 // Menu Screen" },
+                    { src: "images/guessthenature3.jpg", caption: "03 // Quiz & Match-up Game Screen" }
+                ]
+            },
+            '6': {
+                title: "Residential College Info Portal",
+                category: "ANDROID / MOBILE",
+                year: "2022 // DIPLOMA",
+                tagline: "Mobile Portal for Hostel Management & Records",
+                role: "Android Developer",
+                stack: "Android Studio, Java, Firebase",
+                context: "Politeknik Sultan Idris Shah",
+                brief: "Built a mobile application to streamline residential hostel registrations and announcements.",
+                execution: "Engineered student profiles, room application forms, and real-time administrative notification feeds.",
+                reflection: "Improved database CRUD connectivity and mobile UX layouts.",
+                video: "",
+                screenshots: [
+                    { src: "images/mobile.jpg", caption: "01 // Mobile App Interface" },
+                    { src: "images/mobile2.jpg", caption: "02 // Main Screen" },
+                    { src: "images/mobile3.jpg", caption: "03 // Student Registration Module" }
+                ]
+            },
+            '7': {
+                title: "Best Holiday Destination Portal",
+                category: "WEB DEVELOPMENT",
+                year: "2022 // DIPLOMA",
+                tagline: "Interactive Tourism Portal for Sabah & Kota Kinabalu",
+                role: "Frontend Developer",
+                stack: "HTML5, CSS3, JavaScript",
+                context: "Politeknik Sultan Idris Shah",
+                brief: "Developed a responsive web portal highlighting key travel destinations across Malaysia.",
+                execution: "Constructed photo galleries, dynamic maps, and interactive tourist activity guides.",
+                reflection: "Mastered responsive grid layouts and web typography.",
+                video: "",
+                screenshots: [
+                    { src: "images/bh (1).jpg", caption: "01 // Tourism Landing Page" },
+                    { src: "images/bh (3).jpg", caption: "02 // Destination Details Grid" },
+                    { src: "images/bh (2).jpg", caption: "03 // Interactive Map & Activity Highlights" }
+                ]
+            },
+            '8': {
+                title: "Registration Vaccination Portal",
+                category: "FULL-STACK WEB",
+                year: "2022 // DIPLOMA",
+                tagline: "Healthcare & Vaccine Appointment System",
+                role: "Full-Stack Web Developer",
+                stack: "PHP, MySQL, Bootstrap",
+                context: "Politeknik Sultan Idris Shah",
+                brief: "Created a web system for citizens to register for healthcare appointments.",
+                execution: "Implemented appointment slot scheduling, database updates, and admin dashboards.",
+                reflection: "Strengthened web security practices and relational database normalization.",
+                video: "",
+                screenshots: [
+                    { src: "images/vaccine.jpg", caption: "01 // Home Screen" },
+                    { src: "images/vaccine2.jpg", caption: "02 // Login Screen" },
+                    { src: "images/vaccine3.jpg", caption: "03 // Registration Form" }
+                ]
+            },
+            '9': {
+                title: "Tuition Registration System",
+                category: "PYTHON DESKTOP",
+                year: "2021 // DIPLOMA",
+                tagline: "Tuition Center Student Enrollment Software",
+                role: "Python Developer",
+                stack: "Python, Tkinter, SQLite",
+                context: "Politeknik Sultan Idris Shah",
+                brief: "Engineered desktop software for managing student subject enrollments and payments.",
+                execution: "Built a clean Tkinter GUI, dynamic subject assignments, and fee calculation logic.",
+                reflection: "Gained core desktop GUI architecture experience.",
+                video: "",
+                screenshots: [
+                    { src: "images/ts (3).jpg", caption: "01 // Enrollment GUI Form" },
+                    { src: "images/ts (1).jpg", caption: "02 // Login Screen" },
+                    { src: "images/ts (2).jpg", caption: "03 // Student Subject Management" }
+                ]
+            },
+            '10': {
+                title: "Car Rental Management",
+                category: "JAVA DESKTOP",
+                year: "2021 // DIPLOMA",
+                tagline: "Fleet & Rental Agreement Software",
+                role: "Java Software Developer",
+                stack: "Java, Swing, MySQL",
+                context: "Politeknik Sultan Idris Shah",
+                brief: "Desktop management application overseeing car rental agreements and vehicle availability.",
+                execution: "Designed vehicle inventory logs, rental rate calculators, and receipt generation.",
+                reflection: "Solidified object-oriented programming patterns in Java.",
+                video: "",
+                screenshots: [
+                    { src: "images/cr (1).jpg", caption: "01 // Vehicle Inventory View" },
+                    { src: "images/cr (3).jpg", caption: "02 // Login Screen" },
+                    { src: "images/cr (2).jpg", caption: "03 // Manage Customer Rentals" }
+                ]
+            }
+        };
+const cards=[
+{id:'1',c:'vr',t:'Unity / VR',y:'2023 // FYP',n:'Handal VR: Hand Gestures',d:'Immersive VR environment built on Unity using Quest hand-tracking gestures.',i:'images/handalvr1.png',k:'Unity · Quest',cls:'big feat0',v:'videos/handalvr.mp4'},
+{id:'2',c:'ai',t:'Python / AI',y:'2026 // Degree',n:'The Color Sorting Helper',d:'Interactive AI learning tool for children built on PyQt5 and Teachable Machine.',i:'images/ai.png',k:'Python · TensorFlow',cls:'feat',v:'videos/ai.mp4'},
+{id:'11',c:'3d',t:'Short Film',y:'2026 // Degree',n:'Workshop 2 (Short Film)',d:'Collaborative short film focusing on storytelling, cinematography and post-production.',i:'images/pw.png',k:'Film production',cls:'dk'},
+{id:'3',c:'3d',t:'Blender',y:'2026 // Degree',n:'Computer Animation Project',d:'Custom 3D character modeling, rigging and animation cycle developed in Blender.',i:'images/animation1.png',k:'Blender 3D',cls:'wide'},
+{id:'4',c:'3d',t:'Video Tech',y:'2026 // Degree',n:'Personality Walk Video',d:'Assignment showcasing 9 distinct cinematic camera movement techniques.',i:'images/pw.png',k:'Video tech',cls:'wide dk'},
+{id:'5',c:'vr',t:'Unity / Art',y:'2022 // Diploma',n:'Guess The Nature',d:'Educational mobile game with custom vector artwork created in Adobe Illustrator.',i:'images/guessthenature.jpg',k:'Unity · Illustrator',cls:''},
+{id:'6',c:'mobile',t:'Android',y:'2022 // Diploma',n:'Residential College Info Portal',d:'Mobile application designed for college hostel residential management.',i:'images/mobile.jpg',k:'Android · Java',cls:'dk'},
+{id:'7',c:'web',t:'Web Dev',y:'2022 // Diploma',n:'Best Holiday Destination Portal',d:"Interactive web portal highlighting Malaysia's prime tourism locations.",i:'images/bh (1).jpg',k:'Frontend web',cls:''},
+{id:'8',c:'web',t:'PHP / MySQL',y:'2022 // Diploma',n:'Registration Vaccination Portal',d:'Web-based public health registration portal providing citizen appointment schedules.',i:'images/vaccine.jpg',k:'Full-stack web',cls:'wide'},
+{id:'9',c:'software',t:'Python',y:'2021 // Diploma',n:'Tuition Registration System',d:'Python GUI application for tuition centers to oversee student enrollment.',i:'images/ts (3).jpg',k:'Python desktop',cls:'wide dk'},
+{id:'10',c:'software',t:'Java',y:'2021 // Diploma',n:'Car Rental Management',d:'Java-based fleet management application handling vehicle availability and agreements.',i:'images/cr (1).jpg',k:'Java desktop',cls:''}];
+const jobs=[
+['2026','AY Global Ventures','Crew Event (Part-time) · Aug – Sep 2026','Managed event operations, guest experience and visual setup for corporate activation events in Klang, Selangor.','exp'],
+['2025 – 2027','Universiti Teknikal Malaysia Melaka (UTeM)','B.Sc. Computer Science (Interactive Media) · Sep 2025 – Sep 2027','Immersive VR, Blender 3D animation, digital audio and video camera techniques, AI image classifiers and interactive media UX.','edu'],
+['2024 – 2025','Bugz Studio Sdn Bhd','Software Tester (Full-time) · Jan 2024 – Sep 2025','Led QA testing, UAT, regression testing pipelines and UI consistency verification across software releases.','exp'],
+['2023','Politeknik Sultan Idris Shah','Diploma in Information Technology · GPA 3.99 · Mar 2021 – Jun 2023','Graduated with distinction; strong foundations across Java, Web, Mobile and Python development.','edu'],
+['2022','Cara Com My Sdn Bhd','Frontend Developer (Intern) · Jan – Jun 2022','Built responsive client web interfaces with HTML, CSS and JavaScript, turning designer mockups into code.','exp']];
+const $=s=>document.querySelector(s);
+// grid
+const grid=$('#grid');
+cards.forEach(p=>{const b=document.createElement('button');b.className='card '+(p.cls.includes('big')?'big':p.cls==='feat'?'feat':'');b.dataset.c=p.c;b.innerHTML=`<div class="im">${p.cls.includes('big')||p.cls==='feat'?'<em class="badge mono">★ Featured</em>':''}<img src="${p.i}" alt="${p.n}">${p.v?`<video class="pv" src="${p.v}" muted loop playsinline preload="none"></video>`:''}</div><div class="bd"><div class="meta mono"><span>${p.t}</span><span>${p.y}</span></div><h3>${p.n}</h3><p>${p.d}</p><span class="tools">${p.k}</span></div>`;b.onclick=()=>openModal(p.id);const v=b.querySelector('video.pv');if(v){const im=v.parentNode,go=()=>{im.classList.add('playing');v.play().catch(()=>{})},st=()=>{im.classList.remove('playing');v.pause()};b.onmouseenter=go;b.onmouseleave=st;b.onfocus=go;b.onblur=st}grid.appendChild(b)});
+let flt='all';
+function applyF(){const q=$('#search').value.trim().toLowerCase();let n=0;grid.classList.toggle('flt',flt!=='all'||q!=='');grid.querySelectorAll('.card').forEach((c,i)=>{const d=fullCaseStudyData[cards[i].id],ok=(flt==='all'||c.dataset.c===flt)&&(c.textContent+' '+d.stack).toLowerCase().includes(q);c.style.display=ok?'flex':'none';if(ok)n++});$('#none').style.display=n?'none':'block'}
+$('#filters').onclick=e=>{const f=e.target.dataset.f;if(!f)return;flt=f;document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b===e.target));applyF()};
+$('#search').oninput=applyF;
+// timeline
+const evH=j=>`<div class="ev open reveal" tabindex="0" role="button"><div class="row"><div><span class="mono yr">${j[0]}${j[1]==='Universiti Teknikal Malaysia Melaka (UTeM)'?'<span class="mono now">Current</span>':''}</span><h4>${j[1]}</h4><small>${j[2]}</small></div><span class="plus">+</span></div><p class="more">${j[3]}</p></div>`;
+$('#tl-edu').innerHTML=jobs.filter(j=>j[4]==='edu').map(evH).join('');$('#tl-exp').innerHTML=jobs.filter(j=>j[4]==='exp').map(evH).join('');
+document.querySelectorAll('.ev').forEach(e=>{const t=()=>e.classList.toggle('open');e.onclick=t;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();t()}}});
+// modal
+const modal=$('#modal'),ifr=$('#m-if'),mp4=$('#m-mp4');
+function closeM(){modal.classList.remove('show');ifr.src='';mp4.pause();mp4.removeAttribute('src');document.body.style.overflow=''}
+function openModal(id){const d=fullCaseStudyData[id];if(!d)return;
+const set=(k,v)=>$('#'+k).textContent=v;set('m-title',d.title);set('m-cat',d.category);set('m-year',d.year);set('m-tag',d.tagline);set('m-role',d.role);set('m-stack',d.stack);set('m-ctx',d.context);set('m-brief',d.brief);set('m-exec',d.execution);set('m-ref',d.reflection);
+const isF=/\.(mp4|webm)$/i.test(d.video||'');$('#m-vid').style.display=d.video?'block':'none';ifr.style.display=isF?'none':'block';mp4.style.display=isF?'block':'none';ifr.src=isF?'':(d.video||'');mp4.src=isF?d.video:'';
+$('#shots').innerHTML='';d.screenshots.forEach(s=>{const f=document.createElement('figure');const isV=/\.(mp4|webm)$/i.test(s.src);f.innerHTML=(isV?`<video src="${s.src}" muted loop autoplay playsinline preload="metadata"></video><span class="play mono">▶ VIDEO</span>`:`<img src="${s.src}" alt="${s.caption}">`)+`<figcaption>${s.caption}</figcaption>`;f.onclick=()=>{const lv=$('#lb-v'),li=$('#lb-i');li.style.display=isV?'none':'block';lv.style.display=isV?'block':'none';if(isV){lv.src=s.src;lv.play().catch(()=>{})}else{lv.pause();li.src=s.src}$('#lb-c').textContent=s.caption;$('#lb').classList.add('show')};$('#shots').appendChild(f)});
+modal.classList.add('show');document.body.style.overflow='hidden'}
+$('#mx').onclick=closeM;modal.onclick=e=>{if(e.target===modal)closeM()};const closeLb=()=>{$('#lb').classList.remove('show');$('#lb-v').pause()};$('#lbx').onclick=closeLb;$('#lb').onclick=e=>{if(e.target.id==='lb')closeLb()};
+document.onkeydown=e=>{if(e.key==='Escape'){$('#lb').classList.contains('show')?closeLb():closeM()}};
+// nav, reveal, cursor
+$('#menu-btn').onclick=()=>$('#nav').classList.toggle('open');
+const PAGES=[
+['home','Home','M3 11l9-8 9 8M5 10v10h14V10'],
+['about','About','M12 4a4 4 0 100 8 4 4 0 000-8M4 21c1-5 15-5 16 0'],
+['journey','Journey','M2 9l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5'],
+['works','Works','M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z'],
+['qualities','Qualities','M12 3l3 6 6 1-4.5 4.5 1 6.500-5.500-3-5.500 3 1-6.500L3 10l6-1z'],
+['design','Design','M4 20l4-1L20 7l-3-3L5 16z'],
+['contact','Contact','M3 5h18v14H3zM3 6l9 7 9-7']];
+$('#nav').innerHTML=PAGES.map(p=>`<a href="#/${p[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p[2]}"/></svg>${p[1]}</a>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+let at=0;
+function route(){at=Math.max(0,PAGES.findIndex(p=>'#/'+p[0]===location.hash));const id=PAGES[at][0];
+document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('active',s.dataset.page===id));
+document.querySelectorAll('#nav a').forEach((a,i)=>{a.classList.toggle('on',i===at);i===at?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+$('#nav').classList.remove('open');$('header').classList.toggle('solid',id!=='home');
+const link=(el,p,f)=>{el.style.visibility=p?'visible':'hidden';if(p){el.href='#/'+p[0];el.textContent=f(p[1])}};
+link($('#prev'),PAGES[at-1],n=>'← '+n);link($('#next'),PAGES[at+1],n=>n+' →');
+$('#count').textContent=`Page ${at+1} / ${PAGES.length}`;
+document.title=PAGES[at][1]+' — Nur Atiqah Kamaruzzaman';
+closeM();$('#lb').classList.remove('show');$('#lb-v').pause();
+scrollTo({top:0,behavior:'instant'});
+setTimeout(()=>{dispatchEvent(new Event('resize'));document.querySelectorAll('[data-page].active .reveal').forEach(e=>e.classList.add('in'))},60)}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,video')||document.querySelector('.modal.show'))return;const to=e.key==='ArrowRight'?at+1:e.key==='ArrowLeft'?at-1:-1;if(PAGES[to])location.hash='#/'+PAGES[to][0]});
+$('#form').onsubmit=e=>{e.preventDefault();location.href=`mailto:atiqahkamaruzzaman@gmail.com?subject=${encodeURIComponent($('#f-s').value)}&body=${encodeURIComponent($('#f-m').value+'\n\n— '+$('#f-n').value)}`};
+route();
+const cur=$('#cursor');addEventListener('mousemove',e=>{cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;cur.classList.toggle('h',!!e.target.closest('a,button,.pol,.ev,.card,input'))});
+// parallax
+const pars=document.querySelectorAll('[data-par]'),ph=$('#photo');let mx=0,my=0;
+addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;pars.forEach(p=>{const k=+p.dataset.par;p.style.translate=`${-mx*k}px ${-my*k}px`});ph.style.transform=`translate(${mx*10}px,${my*10}px)`});
+// ribbon
+(function(){const cv=$('#ribbon');if(!cv||!window.THREE)return;const r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.z=7;
+const pts=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*2.6+Math.cos(a*3)*.5,Math.sin(a)*1.7+Math.sin(a*2)*.5,Math.sin(a*3)*1.1))}
+const curve=new THREE.CatmullRomCurve3(pts,true),geo=new THREE.TubeGeometry(curve,260,.16,3,true);
+const pos=geo.attributes.position,col=[],c=new THREE.Color(),cs=['#C5B8FF','#F4C7E6','#A9DDF4'].map(h=>new THREE.Color(h));
+for(let i=0;i<pos.count;i++){const t=(Math.atan2(pos.getY(i),pos.getX(i))/Math.PI+1)/2*3,a=cs[Math.floor(t)%3],b=cs[(Math.floor(t)+1)%3];c.copy(a).lerp(b,t%1);col.push(c.r,c.g,c.b)}
+geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+const ribbon=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({vertexColors:true,transparent:true,opacity:.62,metalness:.2,roughness:.1,clearcoat:1,side:THREE.DoubleSide}));ribbon.scale.set(1,1,1);sc.add(ribbon);
+const orbs=[[2.9,-1.6,.6,.38],[-2.6,1.7,.4,.22],[2.2,2.0,0,.16]].map(([x,y,z,s])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(s,32,32),new THREE.MeshPhysicalMaterial({color:0xdcd2ff,transparent:true,opacity:.55,roughness:.05,clearcoat:1}));m.position.set(x,y,z);sc.add(m);return m});
+sc.add(new THREE.AmbientLight(0xffffff,.9));const l=new THREE.PointLight(0xffffff,1.6,50);l.position.set(4,5,6);sc.add(l);const l2=new THREE.PointLight(0xC5B8FF,1.4,50);l2.position.set(-5,-3,4);sc.add(l2);
+function rs(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}rs();addEventListener('resize',rs);
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let t=0;
+(function a(){requestAnimationFrame(a);t+=rm?0:.008;ribbon.rotation.z=t*.5+mx*.4;ribbon.rotation.y=Math.sin(t)*.5+mx*.6;ribbon.rotation.x=.4+my*.5+Math.cos(t*.7)*.2;orbs.forEach((o,i)=>o.position.y+=Math.sin(t*2+i)*.003);r.render(sc,cam)})()})();
+// copy email
+$('#copy').onclick=()=>{const em='atiqahkamaruzzaman@gmail.com';(navigator.clipboard?navigator.clipboard.writeText(em):Promise.reject()).catch(()=>{const i=document.createElement('input');i.value=em;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove()});$('#copy-t').textContent='Email copied!';setTimeout(()=>$('#copy-t').textContent='Copy email address',2000)};
+</script>
+</body>
+</html>
