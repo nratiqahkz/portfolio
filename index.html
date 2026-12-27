@@ -258,7 +258,7 @@ nav.open{display:flex;position:fixed;inset:76px 16px auto;flex-direction:column;
 <div><b>FULL NAME</b>Nur Atiqah Kamaruzzaman</div>
 <div><b>PROGRAMME</b>B.Sc. Computer Science (Interactive Media), UTeM</div>
 <div><b>LOCATION</b>Selangor, Malaysia</div>
-<div><b>EMAIL</b><a href="mailto:atiqahkamaruzzaman@gmail.com">atiqahkamaruzzaman@gmail.com</a></div>
+<div><b>EMAIL</b><a href="mailto:nuratiqahkzaman@gmail.com">nuratiqahkzaman@gmail.com</a></div>
 <div><b>LINKEDIN</b><a href="https://www.linkedin.com/in/nur-atiqah-kamaruzzaman-656782250/" target="_blank" rel="noopener">nur-atiqah-kamaruzzaman ↗</a></div>
 </div>
 </div></section>
@@ -313,7 +313,7 @@ nav.open{display:flex;position:fixed;inset:76px 16px auto;flex-direction:column;
 <h2>Let's create something <em>amazing together.</em></h2>
 <p>Open for creative media projects, interactive web design, VR experiences, AI applications and front-end roles.</p>
 <div class="links"><a class="pill solid" href="https://www.linkedin.com/in/nur-atiqah-kamaruzzaman-656782250/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button class="pill" id="copy"><span id="copy-t">Copy email address</span></button></div>
-<p style="margin:22px auto 0">Email: <a href="mailto:atiqahkamaruzzaman@gmail.com">atiqahkamaruzzaman@gmail.com</a></p>
+<p style="margin:22px auto 0">Email: <a href="mailto:nuratiqahkzaman@gmail.com">nuratiqahkzaman@gmail.com</a></p>
 <form class="form" id="form"><label>Your name<input id="f-n" required></label><label>Subject<input id="f-s" required></label><label>Message<textarea id="f-m" rows="4" required></textarea></label><button class="pill solid" type="submit">Open in my email app →</button></form>
 <p class="mono" style="margin-top:36px;font-size:10px;opacity:.7">Selangor, Malaysia · UTC+8</p></div></section>
 </main>
@@ -584,7 +584,7 @@ const PAGES=[
 ['journey','Journey','M2 9l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5'],
 ['works','Works','M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z'],
 ['qualities','Qualities','M12 3l3 6 6 1-4.5 4.5 1 6.500-5.500-3-5.500 3 1-6.500L3 10l6-1z'],
-['design','Design','M4CD 20l4-1L20 7l-3-3L5 16z'],
+['design','Design','M4 20l4-1L20 7l-3-3L5 16z'],
 ['contact','Contact','M3 5h18v14H3zM3 6l9 7 9-7']];
 $('#nav').innerHTML=PAGES.map(p=>`<a href="#/${p[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p[2]}"/></svg>${p[1]}</a>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
@@ -602,7 +602,7 @@ scrollTo({top:0,behavior:'instant'});
 setTimeout(()=>{dispatchEvent(new Event('resize'));document.querySelectorAll('[data-page].active .reveal').forEach(e=>e.classList.add('in'))},60)}
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,video')||document.querySelector('.modal.show'))return;const to=e.key==='ArrowRight'?at+1:e.key==='ArrowLeft'?at-1:-1;if(PAGES[to])location.hash='#/'+PAGES[to][0]});
-$('#form').onsubmit=e=>{e.preventDefault();location.href=`mailto:atiqahkamaruzzaman@gmail.com?subject=${encodeURIComponent($('#f-s').value)}&body=${encodeURIComponent($('#f-m').value+'\n\n— '+$('#f-n').value)}`};
+$('#form').onsubmit=e=>{e.preventDefault();location.href=`mailto:nuratiqahkzaman@gmail.com?subject=${encodeURIComponent($('#f-s').value)}&body=${encodeURIComponent($('#f-m').value+'\n\n— '+$('#f-n').value)}`};
 route();
 const cur=$('#cursor');addEventListener('mousemove',e=>{cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;cur.classList.toggle('h',!!e.target.closest('a,button,.pol,.ev,.card,input'))});
 // parallax
@@ -623,7 +623,7 @@ function rs(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSiz
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let t=0;
 (function a(){requestAnimationFrame(a);t+=rm?0:.008;ribbon.rotation.z=t*.5+mx*.4;ribbon.rotation.y=Math.sin(t)*.5+mx*.6;ribbon.rotation.x=.4+my*.5+Math.cos(t*.7)*.2;orbs.forEach((o,i)=>o.position.y+=Math.sin(t*2+i)*.003);r.render(sc,cam)})()})();
 // copy email
-$('#copy').onclick=()=>{const em='atiqahkamaruzzaman@gmail.com';(navigator.clipboard?navigator.clipboard.writeText(em):Promise.reject()).catch(()=>{const i=document.createElement('input');i.value=em;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove()});$('#copy-t').textContent='Email copied!';setTimeout(()=>$('#copy-t').textContent='Copy email address',2000)};
+$('#copy').onclick=()=>{const em='nuratiqahkzaman@gmail.com';(navigator.clipboard?navigator.clipboard.writeText(em):Promise.reject()).catch(()=>{const i=document.createElement('input');i.value=em;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove()});$('#copy-t').textContent='Email copied!';setTimeout(()=>$('#copy-t').textContent='Copy email address',2000)};
 </script>
 </body>
 </html>
